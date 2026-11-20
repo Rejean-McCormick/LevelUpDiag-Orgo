@@ -52,7 +52,7 @@ class App(tk.Tk):
         self.kpi_pass = tk.StringVar(value='0')
         self.kpi_warn = tk.StringVar(value='0')
         self.kpi_fail = tk.StringVar(value='0')
-        self.browser_url = tk.StringVar(value='http://127.0.0.1:3000')
+        self.browser_url = tk.StringVar(value='http://127.0.0.1:21110')
         self.browser_org = tk.StringVar(value='orgo')
         self.browser_email = tk.StringVar(value='admin@example.test')
         self.browser_password = tk.StringVar()

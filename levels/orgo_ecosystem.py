@@ -548,8 +548,8 @@ def run(cfg, report):
     kor_root=Path(os.environ.get("ORGO_ECOSYSTEM_KOR_ROOT") or eco.get("kor_repo_root") or r"C:\mycode\Kor\kor")
     mode=os.environ.get("ORGO_ECOSYSTEM_ANDROID_MODE","emulator").strip().lower()
     mode="physical" if mode=="physical" else "emulator"
-    api=str(eco.get("orgo_api_url") or "http://127.0.0.1:4000").rstrip("/")
-    web=str(eco.get("orgo_web_url") or "http://127.0.0.1:3000").rstrip("/")
+    api=str(eco.get("orgo_api_url") or "http://127.0.0.1:21111").rstrip("/")
+    web=str(eco.get("orgo_web_url") or "http://127.0.0.1:21110").rstrip("/")
     organization=str(cfg.get("_target_env_browser_organization") or "orgo")
     email=str(cfg.get("_target_env_browser_email") or "admin@example.test")
     password=str(cfg.get("_target_env_browser_password") or "")

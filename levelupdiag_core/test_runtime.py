@@ -159,8 +159,8 @@ class TestRuntime:
         next_cli = cli_path(target, 'web', 'next', 'dist/bin/next')
         if not (target / 'apps/api/src/main.ts').is_file():
             raise ValueError('Select the Orgo repository root.')
-        if occupied(4000) or occupied(3000):
-            raise ValueError('Port 3000 or 4000 is already occupied. Close your manually started Orgo windows before using automatic startup.')
+        if occupied(21111) or occupied(21110):
+            raise ValueError('Port 21110 or 21111 is already occupied. Close your manually started Orgo windows before using automatic startup.')
         self.log_dir = self.tool / 'runtime-logs' / str(time.time_ns())
         self.log_dir.mkdir(parents=True)
         self.busy = True
@@ -174,18 +174,18 @@ class TestRuntime:
                     if (key.startswith('ORGO_E2E_') or key.startswith('OIDC_')
                             or key in ('ORGO_ADMIN_PASSWORD', 'ORGO_PUBLIC_URL', 'ORGO_LOCAL_AUTO_LOGIN')):
                         env.pop(key)
-                env.update(DATABASE_URL=TEST_DATABASE, PORT='4000', NODE_ENV='development',
+                env.update(DATABASE_URL=TEST_DATABASE, PORT='21111', NODE_ENV='development',
                            ORGO_LOCAL_AUTO_LOGIN='false')
-                self.events.put(('status', 'Starting Orgo API on port 4000…'))
+                self.events.put(('status', 'Starting Orgo API on port 21111…'))
                 api = self.launch([shutil.which('node'), str(tsx), 'src/main.ts'], target / 'apps/api', env, 'api')
-                self.wait_ready('http://127.0.0.1:4000/health/ready', api, 90, api=True)
-                env.update(ORGO_API_URL='http://127.0.0.1:4000', PORT='3000')
-                self.events.put(('status', 'Starting Orgo frontend on port 3000…'))
-                web = self.launch([shutil.which('node'), str(next_cli), 'dev', '-H', '127.0.0.1', '-p', '3000'], target / 'apps/web', env, 'web')
-                self.wait_ready('http://127.0.0.1:3000', web, 120)
+                self.wait_ready('http://127.0.0.1:21111/health/ready', api, 90, api=True)
+                env.update(ORGO_API_URL='http://127.0.0.1:21111', PORT='21110')
+                self.events.put(('status', 'Starting Orgo frontend on port 21110…'))
+                web = self.launch([shutil.which('node'), str(next_cli), 'dev', '-H', '127.0.0.1', '-p', '21110'], target / 'apps/web', env, 'web')
+                self.wait_ready('http://127.0.0.1:21110', web, 120)
                 if api.poll() is not None: raise RuntimeError('API exited while frontend was starting.')
                 self.ready = True
-                self.events.put(('ready', 'Orgo test is ready at http://127.0.0.1:3000. You can run browser.'))
+                self.events.put(('ready', 'Orgo test is ready at http://127.0.0.1:21110. You can run browser.'))
             except Exception as error:
                 try: self.cleanup()
                 except Exception as cleanup_error:

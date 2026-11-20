@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = process.env.ORGO_E2E_URL || 'http://127.0.0.1:3000';
+const baseURL = process.env.ORGO_E2E_URL || 'http://127.0.0.1:21110';
 if (!['localhost', '127.0.0.1', '[::1]'].includes(new URL(baseURL).hostname)) {
   throw new Error('Browser acceptance is restricted to a local test instance.');
 }

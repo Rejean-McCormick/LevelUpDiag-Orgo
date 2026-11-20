@@ -64,8 +64,8 @@
   },
   "ecosystem": {
     "kor_repo_root": "C:/mycode/Kor/kor",
-    "orgo_api_url": "http://127.0.0.1:4000",
-    "orgo_web_url": "http://127.0.0.1:3000",
+    "orgo_api_url": "http://127.0.0.1:21111",
+    "orgo_web_url": "http://127.0.0.1:21110",
     "android_mode": "emulator"
   }
 }

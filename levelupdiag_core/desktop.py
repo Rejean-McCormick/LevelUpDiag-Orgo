@@ -78,7 +78,7 @@ def browser_environment(settings):
     except ValueError:
         valid = False
     if not valid:
-        raise ValueError('Browser URL must be a local HTTP origin, for example http://127.0.0.1:3000.')
+        raise ValueError('Browser URL must be a local HTTP origin, for example http://127.0.0.1:21110.')
     if not all(settings.get(key, '').strip() for key in ('organization', 'email', 'password')):
         raise ValueError('Enter the test organization, email and password in the Browser settings tab.')
     if not settings.get('allow_writes'):
