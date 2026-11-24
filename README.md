@@ -22,8 +22,10 @@ Source generation, builds and additional test commands are allowed only by expli
 
 ## Documentation and scope
 
-- [Orgo validation](ORGO_VALIDATION.md) — configuration and campaigns
-- [Ecosystem validation](ORGO_ECOSYSTEM.md) — cross-component setup
+- [Configuration reference](docs/CONFIG_REFERENCE.md) — actual configuration and campaign options in this snapshot
+- [Adaptation guide](docs/ADAPTATION_GUIDE.md) — standalone integration and cross-component context
+
+The formerly cited `ORGO_VALIDATION.md` and `ORGO_ECOSYSTEM.md` files are **absent from the 2026-11-23 captured checkout**; these links are intentionally redirected to existing documents rather than inventing replacement guides.
 
 Historical snapshot instructions describing a *copy-in* installation model are superseded by the independent, standalone adaptation documented here.
 

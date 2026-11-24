@@ -22,8 +22,13 @@ Source generation, builds and additional test commands are allowed only by expli
 
 ## Documentation and scope
 
-- [Orgo validation](ORGO_VALIDATION.md) — configuration and campaigns
-- [Ecosystem validation](ORGO_ECOSYSTEM.md) — cross-component setup
+- [Result model](docs/RESULT_MODEL.md) — locally installed campaign result and evidence semantics
+- [Tandem evidence](docs/TANDEM_TOUR_LEVELUPDIAG_EVIDENCE_2026-10-19.md) — verifiable report hashes and their limits
+
+The complete checkout additionally provides `docs/CONFIG_REFERENCE.md` for
+configuration and campaigns and `docs/ADAPTATION_GUIDE.md` for standalone
+integration. These latter files are **not bundled** in this historical installer
+payload; do not infer their installation from the payload manifest.
 
 Historical snapshot instructions describing a *copy-in* installation model are superseded by the independent, standalone adaptation documented here.
 
