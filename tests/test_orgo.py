@@ -138,7 +138,7 @@ class OrgoTests(unittest.TestCase):
                 if active: overlaps.append((lid, tuple(active)))
                 active.add(lid)
             time.sleep(0.08)
-            output.write_text(json.dumps({'level_id':lid,'level_name':lid,'verdict':'PASS','metrics':{}}))
+            output.write_text(json.dumps({'run_id': command[command.index('--run-id')+1], 'level_id':lid,'level_name':lid,'verdict':'PASS','metrics':{}}))
             with lock: active.remove(lid)
             return SimpleNamespace(returncode=0, stdout='', stderr='')
         with tempfile.TemporaryDirectory() as directory:
@@ -158,7 +158,7 @@ class OrgoTests(unittest.TestCase):
         after = {'repository': True, 'tracked_status': ''}
         def worker(command, **kwargs):
             output = Path(command[command.index('--output')+1])
-            output.write_text(json.dumps({'level_id':'A','level_name':'A','verdict':'PASS','metrics':{}}))
+            output.write_text(json.dumps({'run_id': command[command.index('--run-id')+1], 'level_id':'A','level_name':'A','verdict':'PASS','metrics':{}}))
             return SimpleNamespace(returncode=0, stdout='', stderr='')
         with tempfile.TemporaryDirectory() as directory:
             cfg = {'_target_root':directory,'_control_root':str(Path(directory)/'reports'),
