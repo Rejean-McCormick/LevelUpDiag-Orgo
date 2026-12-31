@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import os
 from pathlib import Path
 from urllib.parse import quote
 from .util import read_dotenv, read_json
@@ -73,6 +74,14 @@ def load_config(tool_root: Path, target_override=None):
     cfg["_control_root"] = str((tool / control).resolve(strict=False))
     if not Path(cfg["_control_root"]).is_relative_to(tool) or Path(cfg["_control_root"]) == tool:
         raise ConfigError("control_dir must stay in a subdirectory of the diagnostic application")
+    if output_root := os.environ.get("KOA_DIAGNOSTICS_ROOT"):
+        base = Path(output_root)
+        output = base / "orgo"
+        if (not base.is_absolute() or base == Path(base.anchor) or not base.is_dir()
+                or output.resolve() != output or (output.exists() and not output.is_dir())
+                or output.is_relative_to(target) or output.is_relative_to(tool)):
+            raise ConfigError("KOA_DIAGNOSTICS_ROOT must be a private absolute directory outside the source trees")
+        cfg["_control_root"] = str(output)
 
     database = cfg.setdefault('database', {})
     if not isinstance(database, dict):

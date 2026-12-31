@@ -20,7 +20,9 @@ Requires Python **3.10+**, Node.js **22+**, and the relevant Orgo dependencies a
 python levelupdiag.py --target "C:\mycode\Orgo\Orgo" run baseline
 ```
 
-Set `--target` to the **actual Orgo checkout**, external to the diagnostic application directory. Test evidence stays inside this application's `.levelupdiag/` directory.
+Set `--target` to the **actual Orgo checkout**, external to the diagnostic application directory. By default, test evidence stays inside this application's `.levelupdiag/` directory.
+
+To use a shared location, set `KOA_DIAGNOSTICS_ROOT` to an existing private absolute directory outside the source trees before launching the diagnostic. The standalone tool writes each summary to `<root>/orgo/runs/<run-id>/summary.json`.
 
 Source generation, builds and additional test commands are allowed only by explicit local configuration. Business-domain validation reuses the tests already owned by Orgo; it does not inject new tests into the application.
 
